@@ -7,9 +7,16 @@ public class Magenaticeffect : MonoBehaviour
     public float magnetRadius = 5.0f;
     public float pullSpeed = 10.0f;
     private bool isMagnetActive = false;
+    public Color magnetcolor = Color.blue;
+    private Color Originalcolor;
+     private Renderer playerRenderer;
     void Start()
     {
-        
+        playerRenderer = GetComponent<Renderer>();
+        if(playerRenderer != null)
+        {
+            Originalcolor = playerRenderer.material.color;
+        }
     }
 
     // Update is called once per frame
@@ -34,11 +41,20 @@ public class Magenaticeffect : MonoBehaviour
     {
         isMagnetActive = true;
         Debug.Log("Magnet Power-Up Activated!");
+         if(playerRenderer != null)
+         {
+            playerRenderer.material.color = magnetcolor;
+        }
 
         yield return new WaitForSeconds(magnetDuration);
 
         isMagnetActive = false;
         Debug.Log("Magnet Deactivated.");
+        if(playerRenderer != null)
+         {
+            playerRenderer.material.color = Originalcolor;
+        }
+
     }
      void ApplyMagnetForce()
     {

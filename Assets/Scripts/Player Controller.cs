@@ -18,6 +18,8 @@ public class PlayerController : MonoBehaviour
      
      private float normalDrag = 0f;
     public float mudDrag = 5f;
+
+    private Renderer playerRenderer;
     
     void Start()
     {
@@ -26,6 +28,7 @@ public class PlayerController : MonoBehaviour
          count = 0;
          SetCountText();
          winTextObject.SetActive(false);
+            playerRenderer = GetComponent<Renderer>();
     }
 
 
@@ -74,6 +77,18 @@ public class PlayerController : MonoBehaviour
             rb.linearDamping = normalDrag; // Return to normal speed
             rb.angularDamping = 0.05f; // Reset spin
         }
+    }
+     void OnCollisionEnter(Collision collision)
+    {
+          if(collision.gameObject.CompareTag("Obstacle"))
+        {
+            Renderer obstacleRenderer = collision.gameObject.GetComponent<Renderer>();
+            if(obstacleRenderer != null )
+            {
+                obstacleRenderer.material.color = Color.red;
+            }
+        }
+   
     }
     // Update is called once per frame
     void Update()

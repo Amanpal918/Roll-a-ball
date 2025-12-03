@@ -7,6 +7,7 @@ TagManager:
   - PickUp
   - Mud
   - MagnetPowerUp
+  - Obstacle
   layers:
   - Default
   - TransparentFX
